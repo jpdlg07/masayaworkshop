@@ -1,0 +1,130 @@
+/* Purpose-built, animated SVG marks. All colors inherit the presentation palette. */
+.workshop-icon {
+  width: 1em;
+  height: 1em;
+  display: block;
+  flex-shrink: 0;
+  overflow: visible;
+}
+.workshop-icon :is(path, circle, rect) { vector-effect: non-scaling-stroke; }
+.workshop-icon :is(g, path, circle) { transform-box: view-box; transform-origin: center; }
+.icon-dot { fill: currentColor; stroke: none; }
+.icon-center { fill: var(--bg); }
+.brand-star.has-svg { width: 30px; height: 30px; }
+.brand-star .workshop-icon { width: 100%; height: 100%; stroke-width: 2.2; }
+.tiny-cross.has-svg { width: 16px; height: 16px; }
+.tiny-cross .workshop-icon { width: 100%; height: 100%; stroke-width: 1.5; }
+.round-symbol .workshop-icon { width: 26px; height: 26px; }
+.present-icon.has-svg { border: 0; width: 20px; height: 20px; }
+.present-icon.has-svg::after { display: none; }
+.present-icon .workshop-icon { width: 20px; height: 20px; }
+.tool-symbol .workshop-icon, .mini-film .workshop-icon, .human-mark .workshop-icon {
+  width: 62px; height: 62px;
+}
+.mini-film.has-svg { perspective: none; color: var(--accent); }
+.human-mark.has-svg { color: var(--ink); }
+.node-icon .workshop-icon { width: 60%; height: 60%; }
+.outline-star.has-svg { width: 70px; height: 70px; }
+.outline-star .workshop-icon { width: 100%; height: 100%; }
+.idea-button > span.has-svg { width: 25px; height: 25px; }
+.idea-button .workshop-icon { width: 100%; height: 100%; }
+.text-link .workshop-icon { width: 18px; height: 18px; color: var(--accent); }
+.dialog-close.has-svg { font-size: 1rem; }
+.dialog-close .workshop-icon { width: 22px; height: 22px; }
+.footer .brand-star.has-svg { width: 24px; height: 24px; }
+
+/* CSS-drawn toggles survive text updates in the accordion's existing handler. */
+.svg-toggle { width: 22px; height: 22px; position: relative; flex: 0 0 22px; font-size: 0; }
+.svg-toggle::before, .svg-toggle::after {
+  content: ''; position: absolute; background: currentColor;
+  top: 10px; left: 3px; width: 16px; height: 1px;
+  transition: transform .45s var(--ease), opacity .3s;
+}
+.svg-toggle::after { transform: rotate(90deg); }
+[aria-expanded=true] .svg-toggle::after { transform: rotate(0); opacity: 0; }
+
+/* Reveal each mark with the content that owns it. */
+.is-visible .workshop-icon:not(.icon-plus):not(.icon-close) {
+  animation: icon-arrive 1.1s var(--ease) both;
+}
+@keyframes icon-arrive {
+  from { opacity: 0; transform: translateY(8px) rotate(-8deg); }
+  to { opacity: 1; transform: none; }
+}
+.icon-rotor { transition: transform 1s var(--ease); }
+.icon-pupil, .icon-target, .icon-packet, .icon-playhead, .icon-film-front, .icon-film-back {
+  transition: transform .7s var(--ease), opacity .4s;
+}
+.icon-scan { transition: transform .6s var(--ease); }
+.text-link .workshop-icon, .idea-button .workshop-icon, .dialog-close .workshop-icon {
+  transition: transform .55s var(--ease);
+}
+.tool-card, .connection > div, .review-list label {
+  transition: border-color .4s, background-color .4s, box-shadow .4s;
+}
+.tool-card { position: relative; }
+.tool-card::after {
+  content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse at top left, #d7ff5f09, transparent 70%);
+  opacity: 0; transition: opacity .6s;
+}
+.setup-tabs button, .demo-tabs button, .copy-button, .presentation-controls button {
+  transition: color .25s, background-color .3s, border-color .3s, box-shadow .3s;
+}
+.resource-links a { position: relative; padding-bottom: 3px; }
+.resource-links a::after {
+  content: ''; position: absolute; left: 0; right: 0; bottom: 0;
+  height: 1px; background: var(--accent); transform: scaleX(0); transform-origin: left;
+  transition: transform .4s var(--ease);
+}
+
+/* Keyboard focus receives the same visual treatment as a pointer hover. */
+.tool-card:focus-within { border-color: #7a875b; box-shadow: 0 0 32px #d7ff5f06; }
+.tool-card:focus-within::after { opacity: 1; }
+.tool-card:focus-within .icon-rotor { transform: rotate(60deg); }
+.tool-card:focus-within .icon-film-front { transform: translate(2px, 2px); }
+.tool-card:focus-within .icon-film-back { transform: translate(-2px, -2px); }
+.tool-card:focus-within .icon-pupil { transform: translateX(3px); }
+.text-link:focus-visible .workshop-icon, .idea-button:focus-visible .workshop-icon { transform: rotate(90deg); }
+.present-button:focus-visible .icon-scan { transform: translateY(-5px); }
+.resource-links a:focus-visible::after { transform: scaleX(1); }
+.review-list label:focus-within { background: #ffffff04; border-color: #7a875b; }
+.setup-tabs button:focus-visible, .demo-tabs button:focus-visible, .copy-button:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .tool-card:hover { border-color: #7a875b; box-shadow: 0 0 32px #d7ff5f06; }
+  .tool-card:hover::after { opacity: 1; }
+  .tool-card:hover .icon-rotor { transform: rotate(60deg); }
+  .tool-card:hover .icon-film-front { transform: translate(2px, 2px); }
+  .tool-card:hover .icon-film-back { transform: translate(-2px, -2px); }
+  .tool-card:hover .icon-pupil { transform: translateX(3px); }
+  .connection > div:hover .node-icon { border-color: var(--accent); color: var(--accent); }
+  .connection > div:hover .icon-target { transform: scale(.75); }
+  .connection > div:hover .icon-rotor { transform: rotate(90deg); }
+  .connection > div:hover .icon-packet { transform: scale(1.3); }
+  .connection > div:hover .icon-playhead { transform: translateX(7px); }
+  .present-button:hover .icon-scan { transform: translateY(-5px); }
+  .text-link:hover .workshop-icon, .idea-button:hover .workshop-icon { transform: rotate(90deg); }
+  .dialog-close:hover .workshop-icon { transform: rotate(90deg); }
+  .setup-tabs button:not([aria-selected=true]):hover { color: var(--ink); background: #ffffff06; }
+  .demo-tabs button:not([aria-selected=true]):hover { color: var(--accent); background: #d7ff5f08; border-color: #7a875b; }
+  .copy-button:hover { background: #d7ff5f09; }
+  .review-list label:hover { background: #ffffff04; border-color: #7a875b; }
+  .resource-links a:hover::after { transform: scaleX(1); }
+  .presentation-controls button:not(:disabled):hover { color: var(--accent); background: #ffffff08; border-radius: 25px; }
+}
+@media (max-width: 700px) {
+  .brand-star.has-svg { width: 25px; height: 25px; }
+  .tool-symbol .workshop-icon, .mini-film .workshop-icon, .human-mark .workshop-icon { width: 52px; height: 52px; }
+  .outline-star.has-svg { width: 48px; height: 48px; }
+  .round-symbol .workshop-icon { width: 21px; height: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .workshop-icon, .workshop-icon *, .svg-toggle::before, .svg-toggle::after,
+  .tool-card, .tool-card::after, .resource-links a::after,
+  .setup-tabs button, .demo-tabs button, .copy-button, .presentation-controls button {
+    animation: none !important; transition: none !important;
+  }
+  .workshop-icon, .workshop-icon * { transform: none !important; }
+}

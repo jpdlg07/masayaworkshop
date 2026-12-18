@@ -1,0 +1,222 @@
+/* Each desktop chapter is one screen. Content is composed to fit, never scaled. */
+.walkthrough { border-bottom: 1px solid var(--line); }
+.concept-frame { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; border: 1px solid var(--line); background: #0c0e0c; }
+@media screen and (min-width: 1024px) { .reference-player .concept-frame { max-height: 44svh; } }
+.closing .footer { margin: 50px calc(-1 * var(--pad)) calc(-1 * 100px); }
+
+@media screen and (min-width: 1024px) {
+  :root {
+    --screen-top: clamp(32px, 5svh, 64px);
+    --screen-bottom: 88px;
+    --screen-gap: clamp(18px, 3svh, 36px);
+    --screen-heading: clamp(36px, min(4.1vw, 6.3svh), 68px);
+  }
+  html, html.is-presenting { scroll-padding-top: 0; scroll-snap-type: y proximity; }
+  .chapter, .is-presenting .chapter {
+    height: 100svh;
+    min-height: 0;
+    max-height: none;
+    scroll-snap-align: start;
+    scroll-margin-top: 0;
+    position: relative;
+  }
+  .section-pad {
+    padding: var(--screen-top) var(--pad) var(--screen-bottom);
+  }
+  .context, .integration, .demo, .walkthrough, .judgment, .closing {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--screen-gap);
+  }
+  .section-heading { flex: 0 0 auto; margin: 0; gap: 32px; }
+  .section-heading h2, .approach h2 {
+    font-size: var(--screen-heading);
+    margin-top: clamp(14px, 2svh, 24px);
+    line-height: 1.04;
+  }
+  .section-label { font-size: 12px; }
+  .section-note { font-size: 14px; line-height: 1.55; }
+  .source-line { margin: 0; font-size: 12px !important; line-height: 1.6; }
+
+  /* Opening */
+  .header { height: clamp(70px, 10svh, 100px); }
+  .hero { padding: clamp(105px, 15svh, 150px) var(--pad) var(--screen-bottom); }
+  .hero h1 { font-size: clamp(90px, min(11.8vw, 20svh), 190px); }
+  .hero-copy { margin: auto 0 clamp(24px, 4svh, 48px); }
+  .hero-description { margin-top: clamp(20px, 3svh, 36px); gap: 45px; }
+  .hero-description p { font-size: 16px; }
+  .hero-art { top: 65px; right: 0; bottom: 140px; width: 61%; height: auto; }
+  .hero-bottom { padding-top: 18px; }
+  .hero-grid { inset: 80px var(--pad) 120px; }
+
+  /* Tool cards */
+  .tool-grid { gap: 20px; }
+  .tool-card { padding: clamp(22px, 2.6svh, 32px); }
+  .tool-symbol, .human-mark, .mini-film { height: clamp(62px, 10svh, 115px); }
+  .tool-card h3 { font-size: clamp(25px, 3.6svh, 34px); margin-bottom: 12px; }
+  .tool-card p { font-size: 16px; line-height: 1.55; }
+  .tool-card .text-link { font-size: 14px; margin-top: 20px; }
+
+  /* Connection: diagram and setup stay together. */
+  .connection { flex: 0 0 auto; padding: 0; }
+  .connection > div { gap: 5px; }
+  .node-icon { width: clamp(50px, 8svh, 80px); height: clamp(50px, 8svh, 80px); margin-bottom: 5px; }
+  .connection strong { font-size: 17px; }
+  .connection small { font-size: 12px; }
+  .connector { margin-top: -45px; }
+  .setup-layout { grid-template-columns: 1fr 2.7fr; }
+  .setup-tabs button { padding: 17px 24px; font-size: 14px; flex: 1; }
+  .setup-panel { padding: 22px 30px; min-height: 225px; }
+  .setup-panel h3 { font-size: 26px; margin: 10px 0; }
+  .setup-panel p { font-size: 16px; line-height: 1.55; max-width: none; }
+  .setup-panel .text-link { margin-top: 12px; }
+
+  /* The reference and the walkthrough each get their own screen. */
+  .demo-stage { grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: 4vw; }
+  .reference-player video { max-height: 48svh; }
+  .reference-player > p { font-size: 11px; margin-top: 12px; }
+  .demo-brief h3 { font-size: clamp(26px, 4.6svh, 44px); margin-top: 14px; }
+  .demo-brief ul { font-size: 16px; line-height: 1.55; margin: 20px 0; }
+  .demo-brief li { margin-bottom: 8px; }
+  .demo-footnote { font-size: 12px; }
+  .timeline-lab { margin: 0; padding: clamp(18px, 2.5svh, 28px); }
+  .demo-tabs { margin: 18px 0; }
+  .demo-tabs button { padding: 10px 14px; }
+  #demo-panel { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: 16px 30px; }
+  .prompt-box { min-height: 245px; padding: 22px; display: flex; flex-direction: column; align-items: flex-start; }
+  .prompt-box p { font-size: 16px; line-height: 1.55; margin: 10px 0 16px; }
+  .copy-button { position: static; margin-top: auto; flex-shrink: 0; }
+  .timeline { padding: 10px 0; align-self: center; min-width: 0; }
+  .timeline-heading { flex-direction: column; gap: 8px; font-size: 11px; }
+  .ruler { margin-top: 20px; }
+  .track { min-height: 45px; }
+  .video-track { height: 74px; }
+  .clip { padding: 12px; font-size: 12px; }
+  .title-clip { font-size: 10px; }
+  .timeline-playhead { top: 88px; bottom: 16px; }
+  .review-cue { grid-column: 1 / -1; margin-top: 0; font-size: 13px; }
+  .copy-status { min-height: 18px; margin-top: 8px; }
+
+  /* Statement */
+  .manifesto { grid-template-columns: 1fr 3fr; align-content: center; gap: 40px; }
+  .manifesto-body { margin: 0; }
+  .manifesto h2 { font-size: clamp(35px, min(4.3vw, 6.8svh), 70px); }
+  .manifesto-bottom { margin-top: clamp(26px, 5svh, 56px); gap: 30px; }
+  .manifesto-bottom p { font-size: 16px; line-height: 1.6; }
+  .measurement { margin-top: 28px; padding-top: 22px; gap: 12px; font-size: 11px; }
+
+  /* Only one accordion panel is open at a time. */
+  .approach { grid-template-columns: .9fr 1.1fr; gap: 6vw; align-content: center; }
+  .approach-intro > p { margin-top: 18px; }
+  .approach-visual { width: 180px; height: 120px; margin-top: 30px; }
+  .approach-intro .source-line { margin-top: 25px; }
+  .steps { padding: 0; align-self: center; }
+  .step h3 button { padding: 20px 0; font-size: clamp(20px, 1.8vw, 28px); }
+  .step-content { padding: 0 20px 24px 0; }
+  .step-content p { font-size: 16px; line-height: 1.6; }
+  .step-content .text-link { margin-top: 15px; font-size: 14px; }
+  .tags { margin-top: 18px; }
+  .tags > span { font-size: 10px; }
+
+  /* Review */
+  .judgment-grid { grid-template-columns: 1fr 1.2fr; gap: 4vw; }
+  .watch-study img { height: clamp(230px, 39svh, 430px); }
+  .review-list h3 { font-size: 26px; margin-bottom: 10px; }
+  .review-list label { gap: 16px; padding: 11px 0; }
+  .review-list label > span { font-size: 14px; line-height: 1.5; }
+  .review-list strong { font-size: 17px; margin-bottom: 2px; }
+  .review-list #review-count { margin-top: 12px; }
+  .lesson { margin: 0; max-width: none; font-size: clamp(19px, 2.6svh, 28px); line-height: 1.4; }
+
+  /* Closing and footer share the last screen. */
+  .closing { gap: clamp(16px, 2.5svh, 28px); }
+  .closing h2 { font-size: clamp(70px, min(8.8vw, 13svh), 150px); margin: 0; }
+  .closing-bottom { margin: 0; }
+  .closing-bottom p { font-size: 16px; }
+  .resource-links { margin: 0; padding-top: 20px; font-size: 14px; }
+  .closing .footer, .is-presenting .closing .footer {
+    margin: 0; padding: 18px 0 0; gap: 14px 30px;
+    grid-template-columns: 1fr 2fr 1fr;
+  }
+  .footer > span { grid-column: 1 / -1; font-size: 10px; }
+  .footer p { font-size: 10px; }
+  .presentation-controls { bottom: 16px; padding: 7px 12px 7px 18px; }
+}
+
+/* Compact laptop displays: tighten space, keep body copy legible. */
+@media screen and (min-width: 1024px) and (max-height: 720px) {
+  :root { --screen-top: 28px; --screen-gap: 18px; --screen-bottom: 78px; --screen-heading: 36px; }
+  .hero-copy { margin-bottom: 24px; }
+  .hero-art { bottom: 125px; }
+  .hero-bottom { font-size: 9px; }
+  .hero-bottom .edition { display: none; }
+  .tool-card { padding: 20px; }
+  .tool-card .text-link { margin-top: 14px; font-size: 13px; }
+  .tool-card p { line-height: 1.5; }
+  .tool-symbol, .human-mark, .mini-film { height: 62px; }
+  .tool-card h3 { margin-bottom: 9px; }
+  .connection .node-icon { width: 48px; height: 48px; }
+  .connection strong { font-size: 16px; }
+  .setup-panel { padding: 18px 24px; min-height: 215px; }
+  .setup-panel h3 { font-size: 23px; }
+  .setup-panel .tool-kicker { font-size: 10px; }
+  .setup-panel p { line-height: 1.45; }
+  .setup-tabs button { padding: 14px 20px; }
+  .demo-brief h3 { font-size: 26px; }
+  .demo-brief ul { margin: 15px 0; }
+  .demo-brief li { margin-bottom: 5px; }
+  .reference-player video { max-height: 44svh; }
+  .timeline-lab { padding: 16px 20px; }
+  .demo-tabs { margin: 14px 0; }
+  #demo-panel { gap: 12px 22px; grid-template-columns: 1.1fr 1.4fr; }
+  .prompt-box { min-height: 240px; padding: 18px; }
+  .prompt-box p { line-height: 1.45; margin-bottom: 12px; }
+  .copy-button { padding: 7px 13px; }
+  .copy-status { margin: 4px 0 0; font-size: 11px; }
+  .manifesto-bottom { margin-top: 28px; }
+  .approach-visual { width: 145px; height: 95px; margin-top: 25px; }
+  .step h3 button { padding: 16px 0; font-size: 21px; }
+  .step-content { padding-bottom: 18px; }
+  .step-content p { line-height: 1.5; }
+  .step-content .tags { margin-top: 12px; }
+  .tags > span { padding: 5px 8px; }
+  .judgment .section-heading h2 { font-size: 34px; }
+  .review-list label { padding: 8px 0; }
+  .review-list h3 { font-size: 23px; margin-bottom: 4px; }
+  .watch-study img { height: 280px; }
+  .lesson { font-size: 18px; }
+  .closing h2 { font-size: min(8.5vw, 12svh); }
+  .closing .footer { padding-top: 14px; gap: 12px 24px; }
+  .resource-links { padding-top: 16px; }
+  .closing .idea-button { padding: 17px 24px; }
+}
+
+@media screen and (min-width: 1024px) and (max-height: 640px) {
+  .walkthrough { gap: 12px; }
+  .walkthrough .section-heading h2 br { display: none; }
+  .walkthrough .section-note { max-width: 240px; font-size: 12px; }
+  #demo-panel { grid-template-columns: 1.2fr 1.3fr; }
+  .prompt-box { padding: 16px; min-height: 232px; }
+  .timeline .video-track { height: 60px; }
+  .timeline .title-track { min-height: 34px; }
+  .timeline .ruler { margin-top: 12px; }
+  .timeline-playhead { top: 80px; }
+  .judgment { gap: 14px; }
+  .judgment .section-heading h2 { font-size: 32px; }
+  .review-list label { padding: 6px 0; }
+  .review-list label > span { line-height: 1.4; }
+  .review-list strong { font-size: 16px; }
+  .watch-study img { height: 260px; }
+  .integration .setup-panel { min-height: 205px; padding-top: 14px; padding-bottom: 14px; }
+}
+
+/* Small windows and zoomed views keep natural flow rather than clipping text. */
+@media screen and (min-width: 1024px) and (max-height: 539px) {
+  html, html.is-presenting { scroll-snap-type: none; }
+  .chapter, .is-presenting .chapter { height: auto; min-height: 100svh; }
+  .hero { min-height: 540px; }
+}
+@media screen and (max-width: 1023px) {
+  .closing .footer { margin: 45px calc(-1 * var(--pad)) -80px; }
+}
