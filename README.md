@@ -2,7 +2,7 @@
 
 A local, interactive HTML presentation about ArtCraft, FilmCraft, AI-assisted editing and its limits. Written for video editors in the Philippines, with plain-English slides, familiar client-revision examples and optional Taglish presenter cues. Uses an unbranded outdoor-film exercise and an original concept storyboard.
 
-## Open it
+## Open it locally
 
 Double-click **index.html**. All visuals, scripts and styles are local; no build or installation is required. Official resource links need internet access.
 
@@ -24,6 +24,22 @@ Then open http://127.0.0.1:4173. Node.js is the only requirement; there are no p
 - Mobile, zoomed views, and exceptionally short windows keep natural scrolling so text remains accessible.
 - **Pause motion** freezes the hero sculpture. System reduced-motion preferences are respected automatically.
 
+## Deploy to Vercel
+
+This is a static site; it needs no backend, environment variables or third-party packages.
+
+1. In Vercel, choose **Add New → Project** and import this GitHub repository.
+2. Keep the project root as the repository root. Vercel uses the included `vercel.json` settings: build command `npm run build` and output directory `dist`.
+3. Deploy. Vercel will build the static files and provide a `*.vercel.app` URL. Future pushes to the connected branch can deploy automatically.
+
+To check the production output locally, run:
+
+```sh
+npm run build
+```
+
+The deployment includes only the presentation, its required styles/scripts, storyboard artwork and workshop reference notes. Legacy preview images, unused media and the local preview server are not included.
+
 ## Edit in VS Code
 
 - `index.html`: copy, chapters, source links, per-chapter presenter notes.
@@ -36,6 +52,7 @@ Then open http://127.0.0.1:4173. Node.js is the only requirement; there are no p
 - `demo-guide.md`: footage recommendations, agent/automation explanation and advanced Higgsfield shot preparation.
 - `demo-kit/`: empty source/output folders and a blank shot log for your own footage.
 - `server.js`: optional preview server, including video seeking support.
+- `build.js` and `vercel.json`: create the static deployment output in `dist/`.
 
 The page needs no external fonts, animation libraries, API keys, AI subscription or backend. The browser interactions do not call FilmCraft or an AI service. The timeline is explicitly a teaching illustration; run the real demo in your separately configured FilmCraft environment.
 

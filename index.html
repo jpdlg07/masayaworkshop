@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="An interactive workshop for video editors exploring AI-assisted editing, repeatable workflows and human review.">
+  <title>Craft, Amplified — Masaya Workshop</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="desktop.css">
+  <link rel="stylesheet" href="icons.css">
+  <script src="icons.js" defer></script>
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"></div>
+  <header class="header">
+    <a class="wordmark" href="#top" aria-label="Masaya workshop home">masaya<span class="brand-star" aria-hidden="true">✳</span></a>
+    <nav aria-label="Main navigation">
+      <a href="#tools">The tools</a>
+      <a href="#experiment">The experiment</a>
+      <a href="#review">The limits</a>
+    </nav>
+    <button class="present-button" id="present" type="button" aria-pressed="false">
+      <span class="present-icon" aria-hidden="true"></span> Present
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="chapter hero" id="top" data-chapter="01 / OPENING" data-note="Which editing task do we keep repeating? Today we’ll test a short outdoor film, a title revision and a second version with new footage." aria-labelledby="hero-title">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <p class="hero-eyebrow"><span class="tiny-cross" aria-hidden="true">✳</span> ARTCRAFT · FILMCRAFT · AI INTEGRATION</p>
+      <div class="hero-art reveal">
+        <canvas id="sculpture" role="img" aria-label="A softly lit, rotating metallic ribbon sculpture"></canvas>
+        <div class="art-caption">
+          <span>AN EXPERIMENT IN EDITING, NOT A REPLACEMENT FOR JUDGMENT</span>
+          <button id="motion-toggle" type="button" aria-pressed="false">Pause motion <span aria-hidden="true">Ⅱ</span></button>
+        </div>
+      </div>
+      <div class="hero-copy">
+        <h1 id="hero-title"><span class="line"><span class="reveal">Craft.</span></span><span class="line"><span class="reveal">Amplified<span class="accent">.</span></span></span></h1>
+        <div class="hero-description">
+          <p>AI-assisted editing. Real production.<br>The editor stays part of the conversation.</p>
+          <a class="round-link" href="#tools"><span class="round-symbol" aria-hidden="true">+</span> Enter the workshop</a>
+        </div>
+      </div>
+      <div class="hero-bottom">
+        <span>ARTCRAFT × FILMCRAFT / A PRACTICAL WORKSHOP</span>
+        <span class="scroll-cue"><span aria-hidden="true"></span> SCROLL TO EXPLORE</span>
+        <span class="edition">PHILIPPINES · EDITION 01</span>
+      </div>
+    </section>
+
+    <section class="chapter context section-pad" id="tools" data-chapter="02 / THE TOOLS" data-note="ArtCraft is the tool family. FilmCraft is the editor. The AI agent operates the tools. Automation means reusing a set of instructions. We still make the final editorial call." aria-labelledby="tools-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label"><span class="tiny-cross accent" aria-hidden="true">✳</span> FROM INSTRUCTIONS TO TIMELINE</p>
+          <h2 id="tools-title">Three parts.<br>One editable timeline.</h2>
+        </div>
+        <p class="section-note">The assistant can help with repeatable work.<br>The editor remains responsible for the result.</p>
+      </div>
+      <div class="tool-grid">
+        <article class="tool-card reveal">
+          <span class="tool-kicker">01 / THE TOOL FAMILY</span>
+          <span class="tool-symbol" aria-hidden="true">A</span>
+          <h3>ArtCraft</h3>
+          <p>The tools and applications behind a creative workflow. In this workshop, we focus on the editing work we can see and check.</p>
+          <a class="text-link" href="https://www.getartcraft.com/" target="_blank" rel="noopener noreferrer">Explore ArtCraft <span aria-hidden="true">+</span></a>
+        </article>
+        <article class="tool-card featured reveal" data-delay="100">
+          <span class="tool-kicker">02 / THE EDITOR</span>
+          <span class="mini-film" aria-hidden="true"><i></i><i></i><i></i></span>
+          <h3>FilmCraft</h3>
+          <p>A timeline editor where clips, titles and sequences remain visible and editable after an agent has helped make changes.</p>
+          <a class="text-link" href="https://www.getartcraft.com/apps/filmcraft" target="_blank" rel="noopener noreferrer">FilmCraft details <span aria-hidden="true">+</span></a>
+        </article>
+        <article class="tool-card reveal" data-delay="200">
+          <span class="tool-kicker">03 / THE HUMAN CHECK</span>
+          <span class="human-mark" aria-hidden="true">i</span>
+          <h3>The editor</h3>
+          <p>You set the brief, choose what to try and decide whether the cut, timing and finished export are actually right.</p>
+          <a class="text-link" href="#review">Keep the final say <span aria-hidden="true">+</span></a>
+        </article>
+      </div>
+      <p class="source-line">This website is a teaching presentation. It does not connect to FilmCraft or send editing instructions.</p>
+    </section>
+
+    <section class="chapter integration section-pad" id="setup" data-chapter="03 / THE CONNECTION" data-note="Show the connection you already rehearsed. Use the open-window mode so changes are visible. A local demo folder helps organize the work but does not itself limit an agent’s permissions." aria-labelledby="setup-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label"><span class="tiny-cross accent" aria-hidden="true">✳</span> SET UP BEFORE THE DEMO</p>
+          <h2 id="setup-title">Connect. Check.<br>Then make a change.</h2>
+        </div>
+        <p class="section-note">Rehearse the exact editor, assistant<br>and setup before presenting.</p>
+      </div>
+      <div class="connection" aria-label="Workflow from your brief through an assistant to the FilmCraft timeline">
+        <div><span class="node-icon" aria-hidden="true">◎</span><strong>Your brief</strong><small>Goal and boundaries</small></div>
+        <span class="connector" aria-hidden="true"></span>
+        <div><span class="node-icon" aria-hidden="true">✳</span><strong>AI assistant</strong><small>Interprets your request</small></div>
+        <span class="connector" aria-hidden="true"></span>
+        <div><span class="node-icon mcp-icon" aria-hidden="true">MCP</span><strong>Approved connection</strong><small>Available editing actions</small></div>
+        <span class="connector" aria-hidden="true"></span>
+        <div><span class="node-icon" aria-hidden="true">▤</span><strong>FilmCraft</strong><small>Visible, editable timeline</small></div>
+      </div>
+      <div class="setup-layout">
+        <div class="setup-tabs" role="tablist" aria-label="Workshop setup steps">
+          <button id="setup-tab-1" type="button" role="tab" aria-selected="true" aria-controls="setup-panel" tabindex="0" data-setup="0">Install</button>
+          <button id="setup-tab-2" type="button" role="tab" aria-selected="false" aria-controls="setup-panel" tabindex="-1" data-setup="1">Connect</button>
+          <button id="setup-tab-3" type="button" role="tab" aria-selected="false" aria-controls="setup-panel" tabindex="-1" data-setup="2">Check</button>
+        </div>
+        <div class="setup-panel" id="setup-panel" role="tabpanel" aria-labelledby="setup-tab-1">
+          <span class="tool-kicker">SET UP BEFORE THE DEMO</span>
+          <h3>Open a test project.</h3>
+          <p>Install FilmCraft, open a test project and play your sample clips. Use copies of your footage. Get this working before the workshop starts.</p>
+          <a class="text-link" href="https://www.getartcraft.com/apps/filmcraft" target="_blank" rel="noopener noreferrer">Official downloads <span aria-hidden="true">+</span></a>
+        </div>
+      </div>
+      <p class="source-line">Follow the <a href="https://github.com/storytold/filmcraft/blob/main/docs/agents.md" target="_blank" rel="noopener noreferrer">official FilmCraft agent setup and access-limit guide</a>. A dedicated folder is not a security boundary.</p>
+    </section>
+
+    <section class="chapter demo section-pad" id="experiment" data-chapter="04 / THE EXPERIMENT" data-note="Wide shot, small detail, open reveal. Three five-second clips and a title on the last three seconds. The page shows a concept storyboard, not a completed film." aria-labelledby="experiment-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label"><span class="tiny-cross accent" aria-hidden="true">✳</span> THE EXPERIMENT / AN OUTDOOR FILM</p>
+          <h2 id="experiment-title">Let’s build a<br>15-second outdoor film.</h2>
+        </div>
+        <p class="section-note">Three clips. One title.<br>Then the client changes the wording.</p>
+      </div>
+      <div class="demo-stage">
+        <div class="reference-player">
+          <img class="concept-frame" src="assets/trail-storyboard.svg" alt="Three illustrated storyboard frames: a misty mountain view, a fern detail and an open ridge.">
+          <p>CONCEPT STORYBOARD · FOOTAGE TO BE PREPARED</p>
+        </div>
+        <div class="demo-brief">
+          <span class="tool-kicker">OUR TEST BRIEF</span>
+          <h3>Take a breath.<br>Then build the edit.</h3>
+          <ul>
+            <li>Three shots: a wide, a detail, a reveal.</li>
+            <li>Use five seconds each, with straight cuts.</li>
+            <li>Put the title on the last three seconds.</li>
+            <li>Revise the title. Repeat with new footage.</li>
+          </ul>
+          <p class="demo-footnote">Prepare a second set for Film B. Each clip needs at least five seconds. This practice edit uses 1920 × 1080 at 30 fps.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter walkthrough section-pad" id="walkthrough" data-chapter="05 / THE WALKTHROUGH" data-note="Run the prompts below in the actual rehearsed FilmCraft setup. Check the timeline after each stage. Make a small manual adjustment so the team can see that clips remain editable." aria-labelledby="walkthrough-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label"><span class="tiny-cross accent" aria-hidden="true">✳</span> FROM INSTRUCTIONS TO TIMELINE</p>
+          <h2 id="walkthrough-title">Make a move.<br>Check the result.</h2>
+        </div>
+        <p class="section-note">Import. Assemble. Title. Revise. Repeat.<br>Every step stays open to your judgment.</p>
+      </div>
+      <div class="timeline-lab">
+        <div class="lab-heading">
+          <span class="tool-kicker">INTERACTIVE METHODOLOGY</span>
+          <span class="simulation-badge">ILLUSTRATION · NOT A LIVE EDITOR CONNECTION</span>
+        </div>
+        <div class="demo-tabs" role="tablist" aria-label="Editing workflow steps">
+          <button id="demo-tab-1" type="button" role="tab" aria-selected="true" aria-controls="demo-panel" tabindex="0" data-demo="0">Inspect</button>
+          <button id="demo-tab-2" type="button" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="1">Assemble</button>
+          <button id="demo-tab-3" type="button" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="2">Title</button>
+          <button id="demo-tab-4" type="button" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="3">Revise</button>
+          <button id="demo-tab-5" type="button" role="tab" aria-selected="false" aria-controls="demo-panel" tabindex="-1" data-demo="4">Repeat</button>
+        </div>
+        <div id="demo-panel" role="tabpanel" aria-labelledby="demo-tab-1">
+          <div class="prompt-box">
+            <span class="tool-kicker" id="prompt-label">01 / CHECK THE PROJECT</span>
+            <p id="demo-prompt">Check the open FilmCraft project. Tell me its name and which editing actions you can use. Do not change anything yet.</p>
+            <button class="copy-button" id="copy-prompt" type="button">Copy prompt</button>
+            <p class="copy-status" id="copy-status" role="status" aria-live="polite"></p>
+          </div>
+          <div class="timeline" aria-label="Illustrative 15-second editing timeline">
+            <div class="timeline-heading"><span>PROJECT / <strong id="sequence-name">PROJECT CHECK</strong></span><span>1920 × 1080 / 30 FPS / 15 SEC TARGET</span></div>
+            <div class="ruler"><span>00:00</span><span>00:05</span><span>00:10</span><span>00:15</span></div>
+            <div class="track video-track">
+              <span class="track-label">V1</span>
+              <div id="timeline-empty" class="timeline-empty">No edits yet · check the open project first</div>
+              <div class="clip" hidden>A_01.mp4<span>00:00–00:05</span></div>
+              <div class="clip" hidden>A_02.mp4<span>00:05–00:10</span></div>
+              <div class="clip" hidden>A_03.mp4<span>00:10–00:15</span></div>
+            </div>
+            <div class="track title-track">
+              <span class="track-label">T1</span>
+              <div class="title-clip" id="title-clip" hidden>TAKE A BREATH</div>
+            </div>
+            <div class="timeline-playhead" aria-hidden="true"></div>
+          </div>
+          <p class="review-cue" id="review-cue">CHECK / Is the assistant looking at the right project?</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter manifesto section-pad" id="repeat" data-chapter="06 / THE REPEAT" data-note="Same format, bagong footage. Mas mabilis ba? Measure the whole task: setup, waiting, fixes and review. Reusing the approved recipe across another set is the automation experiment." aria-labelledby="repeat-title">
+      <p class="section-label"><span class="tiny-cross accent" aria-hidden="true">✳</span> SAME FORMAT, NEW FOOTAGE</p>
+      <div class="manifesto-body">
+        <h2 id="repeat-title">Same format.<br><span class="muted">Next product.</span><br>Less repeat work?</h2>
+        <div class="manifesto-bottom">
+          <span class="outline-star" aria-hidden="true">✳</span>
+          <p>Think of a batch of product videos: same length, same title style, different footage. Test whether AI can repeat the approved edit without changing Film A.</p>
+          <p>Compare it with your usual editing workflow. Count setup, AI edits, fixes and review. If you spend longer fixing the result, it has not saved you time.</p>
+        </div>
+        <div class="measurement" aria-label="Measure total effort">
+          <span>SETUP</span><b>+</b><span>AI EDITS</span><b>+</b><span>FIXES</span><b>+</b><span>REVIEW</span><b>=</b><strong>TOTAL TIME</strong>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter approach section-pad" id="method" data-chapter="07 / THE METHOD" data-note="Explain the difference between following instructions, reusing an approved recipe and asking the assistant to propose editorial choices. Check whether it can inspect real frames before asking it to choose cuts." aria-labelledby="method-title">
+      <div class="approach-intro">
+        <p class="section-label"><span class="tiny-cross accent" aria-hidden="true">✳</span> A SMALL, CONTROLLED TEST</p>
+        <h2 id="method-title">Automate the repeat.<br>Keep the judgment.</h2>
+        <p>Start with work you can verify. Make the boundaries clear. Move to editorial choices only when you know what the assistant can actually inspect.</p>
+        <div class="approach-visual" aria-hidden="true">
+          <span class="orbit"></span><span class="orbit orbit-two"></span><span class="orbit orbit-three"></span><span class="orbit-core">M</span>
+        </div>
+        <p class="source-line">The optional cut-selection exercise and preparation steps are in the <a href="demo-guide.md">workshop demo guide</a>.</p>
+      </div>
+      <div class="steps">
+        <article class="step">
+          <h3><button type="button" aria-expanded="true" aria-controls="step-check"><span>01 / Check the project</span><span class="step-toggle" aria-hidden="true">−</span></button></h3>
+          <div class="step-content" id="step-check">
+            <p>Ask what project is open and which editing actions are available. Confirm the answer against the editor before you ask for a change.</p>
+            <div class="tags"><span>CONFIRM CONTEXT</span><span>NO EDITS YET</span></div>
+          </div>
+        </article>
+        <article class="step">
+          <h3><button type="button" aria-expanded="false" aria-controls="step-build"><span>02 / Build one rough cut</span><span class="step-toggle" aria-hidden="true">+</span></button></h3>
+          <div class="step-content" id="step-build" hidden>
+            <p>Use three approved clips, fixed five-second ranges and straight cuts. Check the clip order and total duration before you move on.</p>
+            <div class="tags"><span>USE COPIES</span><span>CHECK THE TIMELINE</span></div>
+          </div>
+        </article>
+        <article class="step">
+          <h3><button type="button" aria-expanded="false" aria-controls="step-reuse"><span>03 / Reuse the recipe</span><span class="step-toggle" aria-hidden="true">+</span></button></h3>
+          <div class="step-content" id="step-reuse" hidden>
+            <p>Create Film B with a new set of clips. Preserve Film A and report what changed. A reusable procedure is the experiment; one chat request is not an unattended pipeline.</p>
+            <div class="tags"><span>KEEP FILM A</span><span>COMPARE TOTAL EFFORT</span></div>
+          </div>
+        </article>
+        <article class="step">
+          <h3><button type="button" aria-expanded="false" aria-controls="step-choose"><span>04 / Test editorial choices</span><span class="step-toggle" aria-hidden="true">+</span></button></h3>
+          <div class="step-content" id="step-choose" hidden>
+            <p>Before asking for the best moments, confirm the assistant can inspect actual video frames and audio. If it cannot, provide a human-reviewed shot log instead.</p>
+            <div class="tags"><span>VERIFY CAPABILITIES</span><span>REVIEW EVERY CUT</span></div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="chapter judgment section-pad" id="review" data-chapter="08 / THE REVIEW" data-note="Discuss the exact problems encountered in rehearsal. File access does not automatically give an assistant the ability to understand video. Evaluate the full clip and final export, not just the opening still." aria-labelledby="review-title">
+      <div class="section-heading">
+        <div>
+          <p class="section-label"><span class="tiny-cross accent" aria-hidden="true">✳</span> THE EDITOR’S REVIEW</p>
+          <h2 id="review-title">Would you<br>send it?</h2>
+        </div>
+        <p class="section-note">A promising first frame is not the final check.<br>Play the whole cut and inspect the export.</p>
+      </div>
+      <div class="judgment-grid">
+        <div class="watch-study">
+          <img src="assets/trail-storyboard.svg" alt="Concept storyboard illustrating a wide landscape, a fern close-up and a ridge reveal.">
+          <span>CHECK THE WHOLE SHOT · THEN CHECK THE EXPORT</span>
+        </div>
+        <div class="review-list">
+          <h3>Review before delivery</h3>
+          <label><input type="checkbox"><span><strong>Picture and continuity</strong>Do the shots hold up across their full duration?</span></label>
+          <label><input type="checkbox"><span><strong>Titles and timing</strong>Are the wording, placement and duration correct?</span></label>
+          <label><input type="checkbox"><span><strong>Timeline and sound</strong>Do the order, cuts, duration and audio make sense?</span></label>
+          <label><input type="checkbox"><span><strong>Version and export</strong>Is Film A preserved and the final file playable?</span></label>
+          <p id="review-count" role="status" aria-live="polite">0 of 4 review areas checked</p>
+        </div>
+      </div>
+      <p class="lesson">“Maganda ang frame—but <span>does the whole shot hold up?</span>”</p>
+    </section>
+
+    <section class="chapter closing section-pad" id="next-test" data-chapter="09 / YOUR NEXT TEST" data-note="Ask each editor for one recurring task. Choose a small test and define what must stay correct. Measure actual total effort and decide whether the result is useful enough to try again." aria-labelledby="closing-title">
+      <div class="closing-glow" aria-hidden="true"></div>
+      <p class="section-label"><span class="tiny-cross accent" aria-hidden="true">✳</span> ONE USEFUL TEST</p>
+      <h2 id="closing-title">Keep the craft.<br><em>Try the repeat.</em></h2>
+      <div class="closing-bottom">
+        <p>Pick one recurring task. Set a clear boundary.<br>Check the work. Decide if it helped.</p>
+        <button class="idea-button" id="idea-open" type="button">Plan your next test <span aria-hidden="true">+</span></button>
+      </div>
+      <div class="resource-links" aria-label="Workshop resources">
+        <a href="demo-guide.md">Demo and footage guide</a>
+        <a href="presenter-notes.md">Presenter notes</a>
+        <a href="https://github.com/storytold/filmcraft/blob/main/docs/agents.md" target="_blank" rel="noopener noreferrer">Official setup guide</a>
+        <a href="https://www.pexels.com/license/" target="_blank" rel="noopener noreferrer">Pexels licence</a>
+      </div>
+      <footer class="footer">
+        <a class="wordmark" href="#top" aria-label="Back to top">masaya<span class="brand-star" aria-hidden="true">✳</span></a>
+        <p>CRAFT, AMPLIFIED · A PRACTICAL WORKSHOP</p>
+        <a href="#top">Back to top ↑</a>
+        <span>The storyboard is a concept visual. No footage, FilmCraft integration or AI service is provided by this website.</span>
+      </footer>
+    </section>
+  </main>
+
+  <div class="presentation-controls" hidden aria-label="Presentation controls">
+    <button id="previous-chapter" type="button"><span>Previous</span><kbd>←</kbd></button>
+    <span id="chapter-label" aria-live="polite"></span>
+    <button id="next-chapter" type="button"><span>Next</span><kbd>→</kbd></button>
+    <button id="toggle-notes" type="button" aria-expanded="false" aria-controls="speaker-notes">Notes <kbd>N</kbd></button>
+    <button id="exit-presentation" type="button">Exit <kbd>Esc</kbd></button>
+  </div>
+  <aside id="speaker-notes" hidden aria-label="Presenter notes">
+    <small>SPEAKER NOTE</small>
+    <p id="speaker-note-text"></p>
+  </aside>
+
+  <dialog class="idea-dialog" id="idea-dialog" aria-labelledby="idea-title">
+    <button class="dialog-close" type="button" aria-label="Close dialog">×</button>
+    <p class="section-label"><span class="tiny-cross accent" aria-hidden="true">✳</span> WORKSHOP / YOUR TEST PLAN</p>
+    <h2 id="idea-title">Make the next test useful.</h2>
+    <p>Choose a small repeatable task and decide what a good result looks like before you start.</p>
+    <form id="idea-form">
+      <label for="idea-name">What task will you test?</label>
+      <input id="idea-name" name="task" type="text" required maxlength="120" placeholder="e.g. Make a second title version">
+      <label for="idea-type">Starting point</label>
+      <span class="select-wrap">
+        <select id="idea-type" name="startingPoint">
+          <option>Use copied clips and an approved sequence</option>
+          <option>Repeat a title or graphics change</option>
+          <option>Create a version with new footage</option>
+          <option>Start with a human-reviewed shot log</option>
+        </select>
+      </span>
+      <label for="idea-notes">How will you judge the result?</label>
+      <textarea id="idea-notes" name="successCriteria" required maxlength="500" placeholder="What must stay correct? How will you compare the total effort?"></textarea>
+      <button class="idea-button" type="submit">Download test plan <span aria-hidden="true">↓</span></button>
+      <p class="privacy-note">This plan is created in your browser and downloaded as a text file. Nothing is sent to a service.</p>
+      <p id="download-status" role="status" aria-live="polite"></p>
+    </form>
+  </dialog>
+</body>
+</html>
